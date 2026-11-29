@@ -1,4 +1,7 @@
-<#!
+<#
+.TITLE
+    IntuneWin Utility
+
 .SYNOPSIS
     IntuneWin Application Utility - GUI tool to create .intunewin packages from EXE/MSI/PS1/BAT installers.
 
@@ -10,18 +13,41 @@
     - Validations: source folder, setup file must exist and be inside source, output path
     - Computes source folder size and shows package name
     - Default working root: %SystemDrive%\IntuneWinUtility\Source and \Output
- 
-    [ Change Log ]
-    - Added support for packaging .ps1 and .bat scripts.
+
+.TAGS
+    IntuneWin,Intune,GUI,WPF,Packaging
+
+.PLATFORM
+    Windows
+
+.PERMISSIONS
+    None (local execution; IntuneWinAppUtil.exe must be in the script folder or %TEMP%).
+
+.AUTHOR
+    Mohammad Abdelkader Omar
+
+.VERSION
+    1.1
+
+.CHANGELOG
+    1.1 - Added support for packaging .ps1 and .bat scripts.
     - Updated file dialog filters and auto-detection logic.
     - Enhanced validation to accept the new extensions.
-    
+    1.0 - Initial release.
+
+.LASTUPDATE
+    2026-02-10
+
+.EXAMPLE
+    .\IntuneWin Utility.ps1
+    Launches the IntuneWin packaging GUI.
+
 .NOTES
-    Author  : Mohammad Abdelkader
     Website : https://momar.tech
     Date    : 2026-02-10
-    Version : 1.1
 #>
+
+#Requires -Version 5.1
 
 [CmdletBinding()]
 param()
