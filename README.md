@@ -6,79 +6,94 @@
 
 Turn EXE, MSI, PS1, or BAT installers into `.intunewin` packages with Microsoft's IntuneWinAppUtil. You pick the folder and the tool handles the command line.
 
-[![Mode](https://img.shields.io/badge/Mode-CLI-334155?style=for-the-badge)](#-usage)
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](https://learn.microsoft.com/en-us/powershell/)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-0F172A?style=for-the-badge)](#%EF%B8%8F-requirements)
-[![UI](https://img.shields.io/badge/UI-WPF%20Tailwind%20Slate-3B82F6?style=for-the-badge&logo=windows&logoColor=white)](#%EF%B8%8F-usage)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-0F172A?style=for-the-badge)](#️-requirements)
+[![UI](https://img.shields.io/badge/UI-WPF-3B82F6?style=for-the-badge&logo=windows&logoColor=white)](#-usage)
 [![Intune](https://img.shields.io/badge/Intune-Win32%20Apps-0078D4?style=for-the-badge)](#-overview)
 [![License](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](#-license)
-[![Version](https://img.shields.io/badge/Version-1.1-334155?style=for-the-badge)](#-overview)
-
-[Overview](#-overview) • [Features](#-core-features) • [Usage](#-usage) • [After Packaging](#-after-packaging--upload-to-intune) • [Requirements](#%EF%B8%8F-requirements) • [FAQ](#-faq) • [License](#-license)
 
 </div>
 
 ---
 
-# 📖 Overview
+## 📋 Overview
 
 IntuneWin Utility creates Intune Win32 packages (`.intunewin`) from EXE, MSI, PS1, and BAT installers. It calls Microsoft's own IntuneWinAppUtil.exe, finds the installer for you, and logs each step in the window.
 
 You do not have to remember `IntuneWinAppUtil.exe -c <folder> -s <setup> -o <output>`. Choose a source folder, check the installer it found, and click once.
 
----
+## ✨ Features
 
-# ✨ Core Features
+### Core Packaging
 
-### 🔹 Core Packaging
-* Converts EXE, MSI, PS1, and BAT installers to `.intunewin`
-* Uses Microsoft's official IntuneWinAppUtil
-* Packaging runs in the background, so the window stays usable
-* The Message Center shows progress as it happens
-* The output name and size are shown when the job finishes
+- Converts EXE, MSI, PS1, and BAT installers to `.intunewin`
+- Uses Microsoft's official IntuneWinAppUtil
+- Packaging runs in the background, so the window stays usable
+- The Message Center shows progress as it happens
+- The output name and size are shown when the job finishes
 
-### 🔹 Smart User Experience
-* Finds the installer inside the source folder
-* If several installers are present, it picks the first and shows a green SUCCESS message
-* It shows the source file name rather than the full path, along with the package name and size
-* Only one packaging job can run at a time
+### Smart User Experience
 
-### 🔹 Validation Engine
-* The source folder must exist
-* The installer must live inside that folder
-* Only `.exe`, `.msi`, `.ps1`, and `.bat` files are accepted
-* The output folder is created if it is missing
-* A missing `IntuneWinAppUtil.exe` is reported
+- Finds the installer inside the source folder
+- If several installers are present, it picks the first and shows a green SUCCESS message
+- It shows the source file name rather than the full path, along with the package name and size
+- Only one packaging job can run at a time
 
-### 🔹 Logging
-Each run writes a log under `C:\IntuneWinUtility\`.
+### Validation Engine
 
----
+- The source folder must exist
+- The installer must live inside that folder
+- Only `.exe`, `.msi`, `.ps1`, and `.bat` files are accepted
+- The output folder is created if it is missing
+- A missing `IntuneWinAppUtil.exe` is reported
 
-# 📂 Project Structure
+### Logging
 
-```text
-IntuneWin-Utility/
-│
-├── IntuneWin Utility.ps1      # WPF application source
-├── IntuneWinAppUtil.exe       # Microsoft's packaging utility
-├── Screenshot.png             # Documentation screenshot
-└── README.md
-```
+- Each run writes a log under `C:\IntuneWinUtility\` (see [Logging & Exit Codes](#-logging--exit-codes))
 
----
+## 📸 Screenshots
 
-# 🚀 Usage
+![IntuneWin Utility main window](Screenshot.png)
 
-### Run
+## ⚙️ Requirements
 
-Double-click:
+| Requirement | Details |
+|---|---|
+| **OS** | Windows 10 / 11 |
+| **PowerShell** | 5.1 or later |
+| **IntuneWinAppUtil.exe** | Microsoft's official tool must be available to the utility (a copy ships in this repository) |
+| **Internet** | Not needed for packaging. Needed later to upload to Intune |
+
+### Working Structure
+
+Created on first run:
 
 ```text
-IntuneWinAppUtil.exe
+C:\IntuneWinUtility\
+├── Source\                              # place your installer + content here
+├── Output\                              # .intunewin packages land here
+└── IntuneWinUtility-YYYYMMDD.log        # daily log
 ```
 
-That is Microsoft's packaging utility. The WPF front end is `IntuneWin Utility.ps1`; the `.exe` wrapper is not shipped under the name shown in older docs.
+## 🚀 Installation
+
+Download or clone the repository:
+
+```powershell
+git clone https://github.com/mabdulkadr/IntuneWin-Utility.git
+```
+
+`IntuneWinAppUtil.exe` (Microsoft's packaging utility) ships in the repository next to the script. If you prefer a fresh copy, download it from Microsoft's [Microsoft-Win32-Content-Prep-Tool](https://github.com/Microsoft/Microsoft-Win32-Content-Prep-Tool) repository.
+
+## 💻 Usage
+
+Run the WPF front end, `IntuneWin Utility.ps1`, from a PowerShell session:
+
+```powershell
+& ".\IntuneWin Utility.ps1"
+```
+
+> Note: `IntuneWinAppUtil.exe` in this repository is Microsoft's command-line packaging utility that the front end calls — it is not the GUI itself.
 
 ### Steps
 
@@ -99,9 +114,7 @@ When packaging finishes, the tool shows the output name, its size, a success mes
 AppName.intunewin (45.3 MB)
 ```
 
----
-
-# 📁 Recommended Source Folder Layout
+## 📁 Recommended Source Folder Layout
 
 Keep one installer per source folder so detection has no ambiguity.
 
@@ -115,9 +128,7 @@ Source\
 
 Everything in the source folder ends up in the `.intunewin`, so include only what the installation needs.
 
----
-
-# 📤 After Packaging: Upload to Intune
+## 📤 After Packaging: Upload to Intune
 
 The `.intunewin` file is only the package. To deploy it:
 
@@ -137,34 +148,38 @@ The `.intunewin` file is only the package. To deploy it:
 
 The exact install and uninstall switches come from the installer vendor. Test them by hand before assigning the app to users.
 
----
-
-# ⚙️ Requirements
-
-| Requirement | Details |
-|-------------|---------|
-| **OS** | Windows 10 / 11 |
-| **PowerShell** | 5.1 or later; the packaged EXE needs no console |
-| **IntuneWinAppUtil.exe** | Microsoft's official tool must be available to the utility |
-| **Internet** | Not needed for packaging. Needed later to upload to Intune |
-
-### Working Structure
-
-Created on first run:
+## 🗂️ Project Structure
 
 ```text
-C:\IntuneWinUtility\
-├── Source\                              # place your installer + content here
-├── Output\                              # .intunewin packages land here
-└── IntuneWinUtility-YYYYMMDD.log        # daily log
+IntuneWin-Utility/
+├── IntuneWin Utility.ps1      # WPF application source
+├── IntuneWinAppUtil.exe       # Microsoft's packaging utility
+├── Screenshot.png             # Documentation screenshot
+└── README.md
 ```
 
----
+## 🛡️ Safety
 
-# 🔍 Troubleshooting
+- Packaging uses Microsoft's own IntuneWinAppUtil. No third-party wrapper touches your installers
+- Upload the package as a pilot assignment first and check install behavior on a test device
+- Keep one installer per source folder so detection stays clear
+- Silent-install flags such as `/S`, `/qn`, and `/VERYSILENT` come from the vendor. Verify them in a manual run
+- The daily log under `C:\IntuneWinUtility\` records every packaging run
+
+## 📊 Logging & Exit Codes
+
+Each run writes a daily log:
+
+```text
+C:\IntuneWinUtility\IntuneWinUtility-YYYYMMDD.log
+```
+
+This is an interactive GUI tool; it does not define command-line exit codes.
+
+## 🔍 Troubleshooting
 
 | Symptom | Likely Cause | Fix |
-|---------|--------------|-----|
+|---|---|---|
 | "IntuneWinAppUtil.exe not found" | Microsoft's tool is missing | Put it where the utility expects it |
 | Installer not detected | Unsupported extension or wrong folder | Put an `.exe`, `.msi`, `.ps1`, or `.bat` in the source folder |
 | Source folder validation fails | Missing path or installer outside the folder | Keep the installer inside the selected source folder |
@@ -172,9 +187,7 @@ C:\IntuneWinUtility\
 | Output file is too large | Extra files in the source folder | Remove content the installation does not need |
 | Package fails to upload in Intune | Empty or corrupt source at package time | Re-package with the installer present and try again |
 
----
-
-# ❓ FAQ
+## ❓ FAQ
 
 **What is a `.intunewin` file?**
 Microsoft's encrypted package format for Win32 apps in Intune. It bundles the installer and its content so Intune can download and run it on managed devices.
@@ -191,45 +204,36 @@ No. It only creates the `.intunewin` locally. Uploading happens in the Endpoint 
 **Do PS1 scripts need a particular execution policy?**
 Intune runs Win32 app commands in its own context, which bypasses the local execution policy for the script it invokes.
 
----
+## 📜 Changelog
 
-# 🛡 Operational Notes
+See [CHANGELOG.md](CHANGELOG.md) for the full release history.
 
-* Packaging uses Microsoft's own IntuneWinAppUtil. No third-party wrapper touches your installers
-* Upload the package as a pilot assignment first and check install behavior on a test device
-* Keep one installer per source folder so detection stays clear
-* Silent-install flags such as `/S`, `/qn`, and `/VERYSILENT` come from the vendor. Verify them in a manual run
-* The daily log under `C:\IntuneWinUtility\` records every packaging run
+## 🤝 Contributing
 
----
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose changes.
 
-## 👤 Author
-
-**Mohammad Abdelkader Omar**  
-GitHub: [@mabdulkadr](https://github.com/mabdulkadr)  
-Website: [momar.tech](https://momar.tech)  
-
----
-
-## 📜 License
+## 📄 License
 
 This project is licensed under the [MIT License](LICENSE).
 
+## 👤 Author
+
+**Mohammad Abdelkader Omar**
+GitHub: [@mabdulkadr](https://github.com/mabdulkadr)
+Website: [momar.tech](https://momar.tech)
+Tool page: [IntuneWin Utility on momar.tech](https://www.momar.tech/)
+
+## ⚠️ Disclaimer
+
+This tool is provided as-is with no warranty of any kind. Test in a staging environment before deploying to production. The authors assume no liability for any damage or data loss resulting from its use.
+
 ---
 
-## ⚠ Disclaimer
-
-This skill and every script it generates are provided as-is with no warranty
-of any kind. Test generated tools in a staging environment before deploying to
-production. The authors assume no liability for any damage or data loss
-resulting from their use.
-
----
 <div align="center">
 
 ⭐ **If this tool saves you time, star the repo — it helps others find it.**
 
-[Report an Issue](../../issues) · [momar.tech](https://momar.tech)
+[Report an Issue](https://github.com/mabdulkadr/IntuneWin-Utility/issues) · [momar.tech](https://momar.tech)
 
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mabdulkadrx)
 
