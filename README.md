@@ -6,11 +6,11 @@
 
 Turn EXE, MSI, PS1, or BAT installers into `.intunewin` packages with Microsoft's IntuneWinAppUtil. You pick the folder and the tool handles the command line.
 
-[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](https://learn.microsoft.com/en-us/powershell/)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-0F172A?style=for-the-badge)](#️-requirements)
-[![UI](https://img.shields.io/badge/UI-WPF-3B82F6?style=for-the-badge&logo=windows&logoColor=white)](#-usage)
-[![Intune](https://img.shields.io/badge/Intune-Win32%20Apps-0078D4?style=for-the-badge)](#-overview)
-[![License](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](#-license)
+[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?style=flat-square&logo=powershell&logoColor=white)](https://learn.microsoft.com/en-us/powershell/)
+[![Platform](https://img.shields.io/badge/Windows-10%2F11-0F172A?style=flat-square)](#️-requirements)
+[![UI](https://img.shields.io/badge/UI-WPF-3B82F6?style=flat-square&logoColor=white)](#-usage)
+[![Intune](https://img.shields.io/badge/Intune-Win32%20Apps-0078D4?style=flat-square)](#-overview)
+[![License](https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square)](#-license)
 
 </div>
 
@@ -212,16 +212,15 @@ See [CHANGELOG.md](CHANGELOG.md) for the full release history.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose changes.
 
-## 📄 License
-
-This project is licensed under the [MIT License](LICENSE).
-
 ## 👤 Author
 
 **Mohammad Abdelkader Omar**
 GitHub: [@mabdulkadr](https://github.com/mabdulkadr)
 Website: [momar.tech](https://momar.tech)
-Tool page: [IntuneWin Utility on momar.tech](https://www.momar.tech/)
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
 
 ## ⚠️ Disclaimer
 
