@@ -10,6 +10,7 @@ Turn EXE, MSI, PS1, or BAT installers into `.intunewin` packages with Microsoft'
 [![Platform](https://img.shields.io/badge/Windows-10%2F11-0F172A?style=flat-square)](#️-requirements)
 [![UI](https://img.shields.io/badge/UI-WPF-3B82F6?style=flat-square&logoColor=white)](#-usage)
 [![Intune](https://img.shields.io/badge/Intune-Win32%20Apps-0078D4?style=flat-square)](#-overview)
+[![CI](https://github.com/mabdulkadr/IntuneWin-Utility/actions/workflows/ci.yml/badge.svg)](https://github.com/mabdulkadr/IntuneWin-Utility/actions)
 [![License](https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square)](#-license)
 
 </div>
@@ -217,6 +218,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose changes.
 **Mohammad Abdelkader Omar**
 GitHub: [@mabdulkadr](https://github.com/mabdulkadr)
 Website: [momar.tech](https://momar.tech)
+
+Tool page: [IntuneWin Utility on momar.tech](https://www.momar.tech/p/intunewin-utility-tool.html)
 
 ## 📄 License
 
